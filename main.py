@@ -1,28 +1,23 @@
 
 compras = []
-compras.append({
-    "nome": "Maquina de Lavar",
-    "preco": 1500.00,
-    "Prioridade": "Alta",
-    "parcelas": 10
-})
 
-compras.append({
-    "nome": "Fogão",
-    "preco": 1200.00,
-    "Prioridade": "Média",
-    "parcelas": 8
-})
+resposta = "s"
+while resposta.lower() == 's':
+    nome = input("Digite o nome do produto: ")
+    preco = float(input("Digite o preço do produto: "))
+    parcelas = int(input("Digite o número de parcelas: "))
+    prioridade = input("Digite a prioridade do produto (alta, média, baixa): ")
+    
+    compras.append({
+        'nome': nome,
+        'preco': preco,
+        'parcelas': parcelas,
+        'prioridade': prioridade
+    })
+    
+    resposta = input("Deseja adicionar outro produto? (s/n): ")
 
 
-print("Organizador de Compras") 
-print("-------------------------")
 
 for compra in compras:
-    print(f"Nome: {compra['nome']}")
-    print(f"Preço: R${compra['preco']:.2f}")
-    print(f"Prioridade: {compra['Prioridade']}")
-    print(f"Parcelas: {compra['parcelas']}")
-    print("-------------------------")
-
-
+    print(f"Produto: {compra['nome']}, Preço: {compra['preco']}, Parcelas: {compra['parcelas']} x, Prioridade: {compra['prioridade']}")
