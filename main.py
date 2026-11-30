@@ -4,9 +4,24 @@ compras = []
 resposta = "s"
 while resposta.lower() == 's':
     nome = input("Digite o nome do produto: ")
-    preco = float(input("Digite o preço do produto: "))
+
+    while True:
+        try:
+            preco = float(input("Digite o preço do produto: "))
+            if preco <= 0:
+                print("O preço deve ser maior que zero. Tente novamente.")
+                continue
+            break
+        except ValueError:
+            print("Preço inválido! Digite um número válido.")
+            
     parcelas = int(input("Digite o número de parcelas: "))
     prioridade = input("Digite a prioridade do produto (alta, média, baixa): ")
+
+    while prioridade.lower() not in ['alta', 'média', 'baixa']:
+        prioridade = input("Prioridade inválida! Digite a prioridade do produto (alta, média, baixa): ")
+
+    prioridade = prioridade.lower()
     
     compras.append({
         'nome': nome,
@@ -15,9 +30,10 @@ while resposta.lower() == 's':
         'prioridade': prioridade
     })
     
-    resposta = input("Deseja adicionar outro produto? (s/n): ")
+    resposta = input("Deseja adicionar outro produto? (s/n): "
+)
 
 
 
 for compra in compras:
-    print(f"Produto: {compra['nome']}, Preço: {compra['preco']}, Parcelas: {compra['parcelas']} x, Prioridade: {compra['prioridade']}")
+    print(f"Produto: {compra['nome']}, Preço: {compra['preco']}, Parcelas: {compra['parcelas']}x, Prioridade: {compra['prioridade']}")
