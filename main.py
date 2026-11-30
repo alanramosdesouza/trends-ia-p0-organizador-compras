@@ -14,8 +14,17 @@ while resposta.lower() == 's':
             break
         except ValueError:
             print("Preço inválido! Digite um número válido.")
-            
-    parcelas = int(input("Digite o número de parcelas: "))
+
+    while True:
+        try:
+            parcelas = int(input("Digite o número de parcelas: "))
+            if parcelas <= 0:
+                print("O número de parcelas deve ser maior que zero. Tente novamente.")
+                continue
+            break
+        except ValueError:
+            print("Número de parcelas inválido! Digite um número válido.")
+
     prioridade = input("Digite a prioridade do produto (alta, média, baixa): ")
 
     while prioridade.lower() not in ['alta', 'média', 'baixa']:
