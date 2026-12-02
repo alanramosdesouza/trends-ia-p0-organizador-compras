@@ -3,7 +3,9 @@ compras = []
 
 resposta = "s"
 while resposta.lower() == 's':
-    nome = input("Digite o nome do produto: ")
+    nome = input("Digite o nome do produto: ").strip()
+    while not nome:
+        nome = input("Nome inválido! Digite o nome do produto: ").strip()
 
     while True:
         try:
