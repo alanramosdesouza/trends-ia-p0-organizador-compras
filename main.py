@@ -44,7 +44,21 @@ while resposta.lower() == 's':
     resposta = input("Deseja adicionar outro produto? (s/n): "
 )
 
+    prioridades = {
+    "alta": 3,
+    "média": 2,
+    "baixa": 1
+}
 
+compras_ordenadas = sorted(
+    compras,
+    key=lambda x: (
+        prioridades[x['prioridade']],
+        x['preco'],
+        x['parcelas']
+    ),
+    reverse=True
+)
 
-for compra in compras:
+for compra in compras_ordenadas:
     print(f"Produto: {compra['nome']}, Preço: {compra['preco']}, Parcelas: {compra['parcelas']}x, Prioridade: {compra['prioridade']}")
