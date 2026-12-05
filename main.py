@@ -60,5 +60,7 @@ compras_ordenadas = sorted(
     reverse=True
 )
 
-for compra in compras_ordenadas:
-    print(f"Produto: {compra['nome']}, Preço: {compra['preco']}, Parcelas: {compra['parcelas']}x, Prioridade: {compra['prioridade']}")
+print()
+print("=== Lista de Compras ===")
+for i, compra in enumerate(compras_ordenadas, start=1):
+    print(f"{i}. Produto: {compra['nome']}, Preço: R$ {compra['preco']:.2f}, Parcelas: {compra['parcelas']}x, Prioridade: {compra['prioridade'].capitalize()}")
